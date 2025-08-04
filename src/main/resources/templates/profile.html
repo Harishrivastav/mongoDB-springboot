@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Profile</title>
+</head>
+<body>
+    <h1>User Profile</h1>
+    <div id="profile"></div>
+
+    <script>
+        const userId = window.location.pathname.split('/').pop();  // Assumes the userId is the last part of the URL
+        fetch(`/users/${userId}`)
+          .then(res => res.json())
+          .then(user => {
+              document.getElementById("profile").innerHTML = `
+                  <p>Name: ${user.name}</p>
+                  <p>Email: ${user.email}</p>
+                  <p>Mobile: ${user.mobile}</p>
+                  <p>Highest Education: ${user.highestEducation}</p>
+                  <p><img src="/${user.photoPath}" height="100"/></p>
+                  <p><a href="/${user.resumePath}" target="_blank">Download Resume</a></p>
+              `;
+          });
+    </script>
+</body>
+</html>
